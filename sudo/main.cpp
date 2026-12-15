@@ -32,8 +32,32 @@ int main() {
 	}
 	cout << "\n\n";
 	cout << "-----------------------|Checking Registry For Possible Missconfiguration|-----------------------\n";
-	if (CheckRegistry()) {
-		cout << "Failed To Check Registry\n";
+	if (CheckInstallElevated()) {
+		cout << "Failed To Check AlwaysInstallElevated\n";
+		return 0;
+	}
+	if (CheckServiceKeyACL()) {
+		cout << "Failed To Check Weak Service Key ACL\n";
+		return 0;
+	}
+	if (CheckAutoRunKeys()) {
+		cout << "Failed To Check AutoRunKeys\n";
+		return 0;
+	}
+	if (CheckPointAndPrint()) {
+		cout << "Failed To Check PointAndPrint\n";
+		return 0;
+	}
+	if (CheckPerfSubKeys()) {
+		cout << "Failed To Check RpcEptMapper/Dnscache\n";
+		return 0;
+	}
+	if (CheckTaskCache()) {
+		cout << "Failed To Check Task Cache\n";
+		return 0;
+	}
+	if (CheckAppInitDLL()) {
+		cout << "Failed To Check AppInitDLL\n";
 		return 0;
 	}
 }

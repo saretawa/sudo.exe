@@ -2,6 +2,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+#include <windows.h>
 
 typedef struct {
 	const char* name;
@@ -9,7 +10,19 @@ typedef struct {
 	const char* exploit;
 } RegistryCheck;
 
-int CheckRegistry();
+typedef struct { 
+	HKEY root; 
+	const char* path; 
+} AutoRunKeys;
+
+int CheckInstallElevated();
+int CheckServiceKeyACL();
+int CheckAutoRunKeys();
+int CheckPointAndPrint();
+int CheckPerfSubKeys();
+int CheckTaskCache();
+int CheckAppInitDLL();
+
 
 #ifdef __cplusplus
 }
